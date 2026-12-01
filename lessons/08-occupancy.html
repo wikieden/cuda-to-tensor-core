@@ -133,6 +133,8 @@ jupyter lab ch08_occupancy.ipynb</code></pre><p>也可以下载后直接用 VS C
 <p><strong>例 4：寄存器卡住</strong>（Best Practices §11.1.1）。CC 7.0，每线程 37 个寄存器，block 128 个线程。寄存器按 warp 分配、<strong>向上取整到 256 的倍数</strong>：37 × 32 = 1184 → 1280 个 / warp。每个 block 4 个 warp = 5120 个寄存器，65536 / 5120 = 12.8 → <strong>12 个 block</strong> = 48 个 warp。</p>
 <div class="arithmatex">\[\text{occupancy} = 48 / 64 = 75\%\]</div>
 <p>想要 100% occupancy，每线程最多只能用 65536 / 2048 = <strong>32 个寄存器</strong>。</p>
+<p><img alt="四个例子各被哪道门槛卡住（每 SM 最多 64 个 warp）" src="../figures/08-occupancy-examples.png" />
+<em>图 8-1 · PG 和 Best Practices 的四个例子各被哪道门槛卡住</em></p>
 <h3 id="occupancy-2026-11-14_1">第四步：occupancy 不是越高越好（2026-11-14）</h3>
 <p>Best Practices §11.1 原话："Higher occupancy does not always equate to higher performance……However, low occupancy always interferes with the ability to hide memory latency."——<strong>太低一定不好，但高到一定程度后再高就没用了。</strong></p>
 <p>原因是还有第二种隐藏延迟的办法：<strong>让一个线程自己同时有好几件事在路上（ILP）</strong>。</p>

@@ -167,6 +167,8 @@ jupyter lab ch05_memory_hierarchy.ipynb</code></pre><p>也可以下载后直接�
 <li><strong>132 个 SM 的 shared memory 加起来约 30 MB</strong>，和 L2 是同一个量级。所以"把数据放进 shared memory 反复用"能装下的东西并不少。</li>
 </ol>
 <p>延迟数字没有在本地文档里找到官方表，上表只给量级（〔旧知〕）。记住规律就够了：<strong>每往外走一层，延迟大约高一个数量级，带宽低一个数量级，容量大一到两个数量级</strong>（Gordić 第 53 行）。</p>
+<p><img alt="H100 各层容量（对数刻度）：越往外越大、越慢" src="../figures/05-memory-hierarchy-capacity.png" />
+<em>图 5-1 · H100 各层存储的容量（对数刻度）</em></p>
 <h3 id="kernel-2026-11-14">第三步：kernel 里的变量放在哪（2026-11-14）</h3>
 <p>PG §2.3.3 逐个讲了每种内存。对照代码最清楚：</p>
 <pre><code class="language-cpp">__constant__ float coef[16];                 // 常量内存：只读、所有线程看同一份，有专门的缓存

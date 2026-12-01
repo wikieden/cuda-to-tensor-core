@@ -165,6 +165,8 @@ jupyter lab ch02_block_waves.ipynb</code></pre><p>也可以下载后直接用 VS
 </table>
 <p>多一个 block，耗时几乎翻倍。这就是为什么矩阵乘法 kernel 很在意 tile 大小和 SM 数的配合，后面会看到 <strong>persistent kernel、Stream-K</strong> 这类专门对付尾部效应的办法（第 18 章）。</p>
 <p><strong>反过来，block 太少也不行</strong>：grid 只有 50 个 block，132 个 SM 里 82 个从头到尾都闲着。经验规则是 <strong>block 数至少要是 SM 数的几倍</strong>，让每个 SM 都有活干，尾部占比也变小。</p>
+<p><img alt="H100 一波放 132 个 block（每 SM 1 个）：多 1 个就多一整波" src="../figures/02-block-scheduling-waves.png" />
+<em>图 2-1 · H100 上 grid 50 / 132 / 133 / 264 各跑几波、利用率多少</em></p>
 <h3 id="sm-block-warp2026-11-14">第四步：SM 内部——block 再拆成 warp（2026-11-14）</h3>
 <p>PG §3.2.2.2：SM 收到 block 后，把它按 32 个线程一组切成 <strong>warp</strong>，线程号 0–31 是第 0 个 warp，32–63 是第 1 个……切法永远固定。warp 数 = <span class="arithmatex">\(\lceil T / 32 \rceil\)</span>（T 是 block 的线程数）。</p>
 <p>每个 warp 的寄存器、程序计数器都一直留在 SM 片上，所以 <strong>SM 在不同 warp 之间切换不花任何代价</strong>：每个时钟周期，warp 调度器挑一个"下一条指令已经准备好"的 warp 发射出去。一个 warp 在等显存数据时，就换另一个 warp 来算——这是 GPU 隐藏延迟的核心手段，第 8 章细讲。warp 内部怎么执行是下一章的内容。</p>

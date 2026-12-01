@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">Tensor Core 指令一代比一代大、越来越异步</text>
+<text x="16.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">合作单位从 1 个 warp 到 4 个 warp 再到 1 个线程；操作数从寄存器挪到 shared，累加器最后挪进 Tensor Memory。</text>
+<text x="82.5" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">架构</text>
+<text x="232.5" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">指令</text>
+<text x="377.5" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">谁合作</text>
+<text x="502.5" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">典型形状</text>
+<text x="682.5" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">操作数 / 累加器</text>
+<text x="840.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">同步</text>
+<rect x="20.0" y="78.0" width="119.0" height="42.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.4"/>
+<text x="79.5" y="103.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">Volta / Turing</text>
+<rect x="150.0" y="78.0" width="159.0" height="42.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="229.5" y="103.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">wmma / mma.sync</text>
+<rect x="320.0" y="78.0" width="109.0" height="42.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="374.5" y="103.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1 个 warp</text>
+<rect x="440.0" y="78.0" width="119.0" height="42.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="499.5" y="103.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">m16n16k16</text>
+<rect x="570.0" y="78.0" width="219.0" height="42.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="679.5" y="103.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">都在寄存器</text>
+<rect x="800.0" y="78.0" width="74.0" height="42.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="837.0" y="103.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">同步</text>
+<rect x="20.0" y="130.0" width="119.0" height="42.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.4"/>
+<text x="79.5" y="155.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">Ampere</text>
+<rect x="150.0" y="130.0" width="159.0" height="42.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="229.5" y="155.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">mma.sync + ldmatrix</text>
+<rect x="320.0" y="130.0" width="109.0" height="42.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="374.5" y="155.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1 个 warp</text>
+<rect x="440.0" y="130.0" width="119.0" height="42.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="499.5" y="155.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">m16n8k16</text>
+<rect x="570.0" y="130.0" width="219.0" height="42.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="679.5" y="155.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">都在寄存器</text>
+<rect x="800.0" y="130.0" width="74.0" height="42.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="837.0" y="155.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">同步</text>
+<rect x="20.0" y="182.0" width="119.0" height="42.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.4"/>
+<text x="79.5" y="207.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">Hopper</text>
+<rect x="150.0" y="182.0" width="159.0" height="42.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="229.5" y="207.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">wgmma.mma_async</text>
+<rect x="320.0" y="182.0" width="109.0" height="42.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="374.5" y="207.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">4 个 warp</text>
+<rect x="440.0" y="182.0" width="119.0" height="42.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="499.5" y="207.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">m64nNk16</text>
+<rect x="570.0" y="182.0" width="219.0" height="42.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="679.5" y="207.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">B 在 shared；累加器在寄存器</text>
+<rect x="800.0" y="182.0" width="74.0" height="42.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="837.0" y="207.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">异步</text>
+<rect x="20.0" y="234.0" width="119.0" height="42.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.4"/>
+<text x="79.5" y="259.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">Blackwell</text>
+<rect x="150.0" y="234.0" width="159.0" height="42.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="229.5" y="259.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">tcgen05.mma</text>
+<rect x="320.0" y="234.0" width="109.0" height="42.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="374.5" y="259.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1 个线程</text>
+<rect x="440.0" y="234.0" width="119.0" height="42.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="499.5" y="259.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">m128 / m256</text>
+<rect x="570.0" y="234.0" width="219.0" height="42.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="679.5" y="259.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">A、B 在 shared；累加器在 TMEM</text>
+<rect x="800.0" y="234.0" width="74.0" height="42.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="837.0" y="259.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">异步</text>
+</svg>

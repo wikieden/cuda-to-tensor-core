@@ -198,6 +198,8 @@ wmma::store_matrix_sync(C + row * N + col, c, N, wmma::mem_row_major);
 </tbody>
 </table>
 <p>（Gordić 第 747–760 行列了前三种；Blackwell 见第 20 章。）趋势很清楚：<strong>每条指令越来越大、越来越异步、越来越不占寄存器</strong>——为了让 Tensor Core 不停地算，数据搬运和指令发射都要从计算里拆出去。第 16–20 章就是沿着这条线讲。</p>
+<p><img alt="Tensor Core 指令一代比一代大、越来越异步" src="../figures/15-tensor-core-mma-generations.png" />
+<em>图 15-1 · 四代 Tensor Core 指令：谁合作、多大、操作数在哪、同步还是异步</em></p>
 <h3 id="warp-m16n8k16">动画演示：一个 warp 合作完成 m16n8k16</h3>
 <p><img alt="Tensor Core MMA" src="../animations/15-mma-fragment.gif" /></p>
 <p>可交互版：<a href="../animations/15-mma-fragment.html">animations/15-mma-fragment.html</a>。开关：选 lane 0 / 1 / 4 / 5 / 13 / 31，看它手里拿着 A、B、D 的哪几个元素。</p>

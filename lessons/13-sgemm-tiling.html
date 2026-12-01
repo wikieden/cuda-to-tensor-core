@@ -135,6 +135,8 @@ for (int bkIdx = 0; bkIdx &lt; K; bkIdx += BLOCKSIZE) {
 <p>两个 <code>__syncthreads()</code> 正是第 7 章的两条铁律：② 是"写完再读"，④ 是"读完再覆盖"。</p>
 <p>shared memory 用量：<span class="arithmatex">\(2 \times 32 \times 32 \times 4 = 8\)</span> KB / block。</p>
 <p>Boehm 的表：<strong>2980 GFLOP/s，12.8%</strong>。（正文写的是约 2200，因为 Kernel 2 已经有不错的 L1 命中率，这一步提升有限；表格是更新后的数字。）</p>
+<p><img alt="Kernel 3：block 负责 C 的一块，沿 K 一段段把 A、B 搬进 shared" src="../figures/13-sgemm-tiling-tiles.png" />
+<em>图 13-1 · Kernel 3 的 block 沿 K 方向一段段把 A、B 的 tile 搬进 shared</em></p>
 <h3 id="132026-11-14">第五步：为什么还只有 13%——下一章的问题（2026-11-14）</h3>
 <p>Kernel 3 的内循环：每次乘加要从 shared memory 读<strong>两个</strong>数（<code>As[...]</code> 和 <code>Bs[...]</code>）。shared memory 比显存快得多，但也不是免费的——现在瓶颈从显存挪到了 <strong>shared memory 带宽和访存指令数</strong>：每条 FMA 指令配两条 shared 读指令，计算单元有三分之二的时间在等数据。</p>
 <p>下一章的思路：<strong>让每个线程算 C 的不止一个元素</strong>，把 shared memory 里读出来的数放进寄存器，在寄存器里复用。这一招让性能从 13% 一路涨到 94%。</p>

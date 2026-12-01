@@ -146,6 +146,8 @@ jupyter lab ch10_reduction.ipynb</code></pre><p>也可以下载后直接用 VS C
 </tbody>
 </table>
 <p>3 + 1 + 4 + 1 + 5 + 9 + 2 + 6 = 31 ✓。</p>
+<p><img alt="树形归约：前一半加后一半，8 个数 3 轮加完" src="../figures/10-reduction-tree.png" />
+<em>图 10-1 · [3, 1, 4, 1, 5, 9, 2, 6] 用“前一半加后一半”三轮加成 31</em></p>
 <h3 id="2026-11-14_2">第三步：为什么是"前一半加后一半"（2026-11-14）</h3>
 <p>另一种看起来也对的写法是<strong>相邻两两相加</strong>（interleaved addressing）：</p>
 <pre><code class="language-cpp">for (int s = 1; s &lt; blockDim.x; s *= 2) {

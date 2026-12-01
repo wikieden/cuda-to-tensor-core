@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">decode 一个 token：300 个小 kernel，三分之一的时间是空隙</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">每个 kernel 8 μs、每次启动间隙 4 μs：总共 3.6 ms，其中 1.2 ms 是空白。CUDA Graph 一次提交整串，空隙基本消失。</text>
+<rect x="140.0" y="70.0" width="466.7" height="46.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="373.3" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">kernel 本身 2.4 ms</text>
+<rect x="606.7" y="70.0" width="233.3" height="46.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="723.3" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">间隙 1.2 ms（33%）</text>
+<text x="130.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">合计</text>
+<text x="130.0" y="180.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">普通启动</text>
+<rect x="140.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="242.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="344.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="446.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="548.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="650.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="752.0" y="160.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="830.0" y="180.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">…</text>
+<text x="130.0" y="240.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">CUDA Graph</text>
+<rect x="140.0" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="213.1" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="286.2" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="359.3" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="432.4" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="505.5" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="578.6" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="651.7" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="724.8" y="220.0" width="67.0" height="28.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="830.0" y="240.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">…</text>
+<text x="140.0" y="270.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">（放大前几个 kernel；每格 8 μs）</text>
+</svg>

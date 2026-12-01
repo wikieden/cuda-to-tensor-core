@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">y = gelu(x + bias)，1 亿个 BF16：融合后显存读写减半</text>
+<text x="16.0" y="280.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">分开写要读 x、写 t、读 t、写 y，共 800 MB；融合成一个 kernel，t 留在寄存器里，只剩读 x、写 y 的 400 MB，耗时约为一半。</text>
+<text x="188.0" y="110.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">两个 kernel</text>
+<rect x="200.0" y="80.0" width="157.0" height="46.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="264.0" y="109.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="normal">读 x 200 MB</text>
+<rect x="360.0" y="80.0" width="157.0" height="46.0" rx="3" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="424.0" y="109.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="normal">写 t 200 MB</text>
+<rect x="520.0" y="80.0" width="157.0" height="46.0" rx="3" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="584.0" y="109.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="normal">读 t 200 MB</text>
+<rect x="680.0" y="80.0" width="157.0" height="46.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="744.0" y="109.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="normal">写 y 200 MB</text>
+<text x="848.0" y="109.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">800 MB</text>
+<text x="188.0" y="190.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">一个融合 kernel</text>
+<rect x="200.0" y="160.0" width="157.0" height="46.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="264.0" y="189.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="normal">读 x 200 MB</text>
+<rect x="360.0" y="160.0" width="157.0" height="46.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="424.0" y="189.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="normal">写 y 200 MB</text>
+<text x="528.0" y="189.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">400 MB</text>
+<line x1="200.0" y1="241.0" x2="222.0" y2="241.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="228.0" y="245.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">中间结果 t 落地又读回：融合后省掉</text>
+</svg>

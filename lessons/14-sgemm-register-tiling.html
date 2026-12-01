@@ -257,6 +257,8 @@ for (uint dotIdx = 0; dotIdx &lt; BK; ++dotIdx) {
 </table>
 <p><strong>一条主线贯穿始终</strong>：每一层存储（显存 → shared → 寄存器）都做一次分块，让上一层读来的数据在下一层被尽量多次地复用。这正是 CUTLASS 的分层结构：<strong>threadblock tile → warp tile → thread（或 MMA）tile</strong>。</p>
 <p>这些都还是 FP32 的 CUDA core 计算。A6000 的 Tensor Core 做 TF32 / BF16 快 2.5–3.5 倍（Boehm 第 21 行），下一章开始用 Tensor Core。</p>
+<p><img alt="Boehm 的 SGEMM 一步步逼近 cuBLAS（A6000，4092²，FP32）" src="../figures/14-sgemm-register-tiling-ladder.png" />
+<em>图 14-1 · Boehm 的 Kernel 1–10 在 A6000 上的 GFLOP/s 和相对 cuBLAS 的比例</em></p>
 <h3 id="1-vs-8-8">动画演示：一个线程算 1 个 vs 算 8 × 8 个</h3>
 <p><img alt="register tiling" src="../animations/14-register-tiling.gif" /></p>
 <p>可交互版：<a href="../animations/14-register-tiling.html">animations/14-register-tiling.html</a>。开关：<strong>每线程结果数</strong>（1 × 1 / 8 × 1 / 4 × 4 / 8 × 8）。</p>

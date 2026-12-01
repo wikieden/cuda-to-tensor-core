@@ -155,6 +155,8 @@ jupyter lab ch19_cute_layout.ipynb</code></pre><p>也可以下载后直接用 VS
 </table>
 <p>同一个"4 × 2 的矩阵"，换个 Stride 就换了存储方式，<strong>用它的代码一个字都不用改</strong>——这正是文档开头说的："a row-major MxN layout and a column-major MxN layout can be treated identically in software."</p>
 <p>不写 Stride 时默认 <code>LayoutLeft</code>：步长是 Shape 从左往右的累乘（第 159 行），即"广义列优先"。注意这和 C 数组的行优先习惯相反。</p>
+<p><img alt="同一个 4 × 2 的坐标网格，换个 Stride 就换了存法" src="../figures/19-cute-layout-layouts.png" />
+<em>图 19-1 · 4 × 2 的坐标网格配三种 Stride，得到列优先、行优先、带 padding 三种存法</em></p>
 <h3 id="shape2026-11-14">第二步：层次化 Shape——一个维度还能再拆（2026-11-14）</h3>
 <p>CuTe 的 Shape 和 Stride 可以<strong>嵌套</strong>（IntTuple 的递归定义）：<code>(4, (2, 2)) : (2, (1, 8))</code>。第二维看起来是"4 个"，其实内部又分成 2 × 2，各有自己的步长。</p>
 <p>这能表达普通二维下标写不出来的布局，比如"每 2 列交错存放"、Tensor Core fragment 里线程和元素的复杂对应（第 15 章的 Figure 82 就是这样一个 layout）。</p>

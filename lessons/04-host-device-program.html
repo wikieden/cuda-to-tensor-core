@@ -178,6 +178,8 @@ CUDA_CHECK(cudaDeviceSynchronize());   // 调试时：查 kernel 运行中的错
 </tbody>
 </table>
 <p>kernel 本身不到 0.4 ms，搬运要将近 19 ms。<strong>只为做一次加法把数据搬上 GPU，得不偿失。</strong> 真实的 AI 程序里，模型权重和激活一直留在显存里，几百个 kernel 接力处理，只有输入和最终结果才走 PCIe——这就是第一步说的"别来回跑"。</p>
+<p><img alt="n = 1 亿个 float 做一次加法：搬运将近 19 ms，kernel 不到 0.4 ms" src="../figures/04-host-device-program-transfer.png" />
+<em>图 4-1 · 1 亿个 float 的向量加法：PCIe 搬运将近 19 ms，kernel 只要 0.36 ms</em></p>
 <h3 id="cpu-gpu">动画演示：CPU 和 GPU 的时间线</h3>
 <p><img alt="host 与 device 的时间线" src="../animations/04-host-device-timeline.gif" /></p>
 <p>可交互版：<a href="../animations/04-host-device-timeline.html">animations/04-host-device-timeline.html</a>。开关：<strong>kernel 后面有没有同步</strong>、<strong>用 CPU 计时器测 kernel</strong>。</p>

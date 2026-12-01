@@ -122,6 +122,8 @@ jupyter lab ch17_tma_mbarrier.ipynb</code></pre><p>也可以下载后直接用 V
 </code></pre>
 <p>④ 之后，PG / Colfax 保证：TMA 写进 shared 的数据对所有等过这个 mbarrier 的线程可见。</p>
 <p>和第 16 章的异步 barrier 一样，mbarrier 也有<strong>相位</strong>：计数清零后自动翻转相位位（parity）、重置计数，可以下一轮再用。流水线里每个 stage 配一个 mbarrier，用相位位区分"这是第几圈"。</p>
+<p><img alt="TMA + mbarrier：一个线程下单，硬件搬，按字节记账" src="../figures/17-hopper-tma-mbarrier-mbarrier.png" />
+<em>图 17-1 · 线程 0 声明字节数并发起 TMA，mbarrier 按字节减到 0 后相位翻转、全体放行</em></p>
 <h3 id="thread-block-cluster-block-2026-11-14">第四步：thread block cluster——几个 block 绑成一组（2026-11-14）</h3>
 <p>第 2 章的规矩：block 之间不能互相等。Hopper 开了一个口子（PG §1.2.2.1.1）：</p>
 <ul>

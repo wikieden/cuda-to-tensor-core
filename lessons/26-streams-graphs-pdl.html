@@ -117,6 +117,8 @@ for (int t = 0; t &lt; n_tokens; t++) cudaGraphLaunch(exec, s);   // 每个 toke
 </code></pre>
 <p>限制：图是"录下来"的，<strong>形状、指针在重放时不能随意变</strong>（可以用 Graph Update 改参数，PG §4.2.3；变化太多就要多录几张，比如每种 batch 大小一张）。PyTorch 的 <code>torch.cuda.CUDAGraph</code> 和 <code>torch.compile(mode="reduce-overhead")</code> 就是这个；vLLM / SGLang 的 decode 默认用 CUDA Graphs。</p>
 <p>第一步例子里那 1.2 ms 的启动间隙，用 Graph 后基本消失。</p>
+<p><img alt="decode 一个 token：300 个小 kernel，三分之一的时间是空隙" src="../figures/26-streams-graphs-pdl-overhead.png" />
+<em>图 26-1 · 300 个小 kernel 的启动间隙占三分之一；CUDA Graph 一次提交后间隙基本消失</em></p>
 <h3 id="pdl2026-11-14">第四步：PDL——前一个还没完，后一个先热身（2026-11-14）</h3>
 <p>Graph 去掉了 CPU 侧的启动开销，但 <strong>GPU 侧</strong>还有一个空隙：前一个 kernel 的最后几个 block 在收尾时，大部分 SM 已经闲了；后一个 kernel 要等前一个<strong>全部结束</strong>才能开始，开始后还要做一段准备工作（PG §4.5.1 说的 "preamble"：清零 buffer、读常量、算地址、初始化 barrier……）。</p>
 <p>Hopper（CC 9.0）的 <strong>PDL</strong>（PG §4.5）：</p>

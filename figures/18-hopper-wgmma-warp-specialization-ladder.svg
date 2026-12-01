@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">Pranjal 的 H100 BF16 GEMM：从 32 到 764 TFLOP/s</text>
+<text x="16.0" y="410.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">虚线是 cuBLAS（约 716）。最大的一步是换成 TMA + wgmma；之后靠 warp 专业化、两个消费者、persistent 和 cluster 一点点追上。</text>
+<line x1="250.0" y1="46.0" x2="250.0" y2="346.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="250.0" y="361.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="380.0" y1="46.0" x2="380.0" y2="346.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="380.0" y="361.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">200</text>
+<line x1="510.0" y1="46.0" x2="510.0" y2="346.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="510.0" y="361.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">400</text>
+<line x1="640.0" y1="46.0" x2="640.0" y2="346.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="640.0" y="361.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">600</text>
+<line x1="770.0" y1="46.0" x2="770.0" y2="346.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="770.0" y="361.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">800</text>
+<line x1="250.0" y1="346.0" x2="770.0" y2="346.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="250.0" y1="46.0" x2="250.0" y2="346.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="510.0" y="378.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">TFLOP/s</text>
+<rect x="250.0" y="50.5" width="20.8" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="64.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">1 CUDA core</text>
+<text x="275.8" y="64.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">32</text>
+<rect x="250.0" y="80.5" width="206.0" height="19.5" rx="3" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="94.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">2 TMA + wgmma</text>
+<text x="461.0" y="94.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">317</text>
+<rect x="250.0" y="110.5" width="275.0" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="124.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">3 大 tile、大指令</text>
+<text x="530.0" y="124.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">423</text>
+<rect x="250.0" y="140.5" width="323.7" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="154.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">4 warp 专业化</text>
+<text x="578.7" y="154.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">498</text>
+<rect x="250.0" y="170.5" width="410.1" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="184.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">5 2 消费者 + 寄存器再分配</text>
+<text x="665.1" y="184.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">631</text>
+<rect x="250.0" y="200.5" width="429.0" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="214.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">6 persistent + tile 分组</text>
+<text x="684.0" y="214.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">660</text>
+<rect x="250.0" y="230.5" width="457.6" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="244.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">7 更快的 barrier</text>
+<text x="712.6" y="244.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">704</text>
+<rect x="250.0" y="260.5" width="477.1" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="274.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">8 cluster multicast</text>
+<text x="732.1" y="274.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">734</text>
+<rect x="250.0" y="290.5" width="492.7" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="304.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">9–10 微优化、异步 store</text>
+<text x="747.7" y="304.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">758</text>
+<rect x="250.0" y="320.5" width="496.6" height="19.5" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="242.0" y="334.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">11 Hilbert 曲线</text>
+<text x="751.6" y="334.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">764</text>
+<line x1="715.4" y1="46.0" x2="715.4" y2="346.0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="711.4" y="40.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="end" font-weight="normal">cuBLAS 716</text>
+</svg>

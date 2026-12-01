@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">Kernel 3：block 负责 C 的一块，沿 K 一段段把 A、B 搬进 shared</text>
+<text x="16.0" y="440.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">每段 BK = 32：block 从显存读 2 × 32 × 32 个数，在 shared 里做 32 × 32 × 32 次乘加，每个显存里的数用 32 次。</text>
+<rect x="70.0" y="282.0" width="24.0" height="36.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="312.0" y="50.0" width="36.4" height="24.0" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="96.0" y="282.0" width="24.0" height="36.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="312.0" y="76.0" width="36.4" height="24.0" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="122.0" y="282.0" width="24.0" height="36.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.75"/>
+<rect x="312.0" y="102.0" width="36.4" height="24.0" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.75"/>
+<rect x="148.0" y="282.0" width="24.0" height="36.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="312.0" y="128.0" width="36.4" height="24.0" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="174.0" y="282.0" width="24.0" height="36.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="312.0" y="154.0" width="36.4" height="24.0" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="200.0" y="282.0" width="24.0" height="36.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="312.0" y="180.0" width="36.4" height="24.0" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<rect x="70.0" y="230.0" width="156.0" height="156.0" rx="4" fill="none" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="148.0" y="222.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">A（M × K）</text>
+<rect x="260.0" y="50.0" width="156.0" height="156.0" rx="4" fill="none" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="250.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">B（K × N）</text>
+<rect x="260.0" y="230.0" width="156.0" height="156.0" rx="4" fill="none" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<rect x="312.0" y="282.0" width="36.4" height="36.4" rx="3" fill="#16a34a" stroke="#16a34a" stroke-width="1.4" opacity="0.6"/>
+<text x="338.0" y="406.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">C（M × N）</text>
+<line x1="232.0" y1="300.2" x2="306.0" y2="300.2" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="306.0,300.2 298.1,304.4 298.1,296.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="330.2" y1="212.0" x2="330.2" y2="276.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="330.2,276.0 326.0,268.1 334.4,268.1" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="500.0" y="120.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold">for bk in 0, 32, 64, …（沿 K 滑动）：</text>
+<text x="500.0" y="148.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">  ① 1024 个线程各搬 A、B 的 1 个数进 shared（合并读）</text>
+<text x="500.0" y="176.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">  ② __syncthreads()   写完再读</text>
+<text x="500.0" y="204.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">  ③ 每个线程做 32 次乘加：As[ty][k] × Bs[k][tx]</text>
+<text x="500.0" y="232.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">  ④ __syncthreads()   读完再覆盖</text>
+<text x="500.0" y="260.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">写回 C 的这一块（32 × 32）</text>
+<text x="500.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">shared 用量：2 × 32 × 32 × 4 B = 8 KB / block</text>
+<text x="500.0" y="332.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">A6000：2980 GFLOP/s，cuBLAS 的 12.8%</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">Blackwell 一个 GEMM：搬、算、收尾各由专门的 warp 负责</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">TMA warp 搬数据，MMA warp 里一个线程发 tcgen05.mma，累加器写进 TMEM（128 行 × 512 列）；4 个 epilogue warp 各读 32 行。</text>
+<rect x="30.0" y="70.0" width="150.0" height="62.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="105.0" y="97.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">TMA warp</text>
+<text x="105.0" y="114.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">1 个线程发 TMA</text>
+<rect x="230.0" y="70.0" width="170.0" height="62.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="315.0" y="97.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">shared 环形缓冲区</text>
+<text x="315.0" y="114.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">A、B tile</text>
+<rect x="450.0" y="70.0" width="170.0" height="62.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="535.0" y="97.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">MMA warp</text>
+<text x="535.0" y="114.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">1 个线程发 tcgen05.mma</text>
+<line x1="180.0" y1="101.0" x2="230.0" y2="101.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="230.0,101.0 222.1,105.2 222.1,96.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="400.0" y1="101.0" x2="450.0" y2="101.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="450.0,101.0 442.1,105.2 442.1,96.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="765.0" y="60.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">TMEM（累加器）</text>
+<rect x="670.0" y="70.0" width="190.0" height="36.0" rx="3" fill="#7c3aed" stroke="#fff" stroke-width="1" opacity="0.3"/>
+<text x="765.0" y="93.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">lane 0–31</text>
+<rect x="670.0" y="110.0" width="190.0" height="36.0" rx="3" fill="#7c3aed" stroke="#fff" stroke-width="1" opacity="0.4"/>
+<text x="765.0" y="133.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">lane 32–63</text>
+<rect x="670.0" y="150.0" width="190.0" height="36.0" rx="3" fill="#7c3aed" stroke="#fff" stroke-width="1" opacity="0.5"/>
+<text x="765.0" y="173.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">lane 64–95</text>
+<rect x="670.0" y="190.0" width="190.0" height="36.0" rx="3" fill="#7c3aed" stroke="#fff" stroke-width="1" opacity="0.6000000000000001"/>
+<text x="765.0" y="213.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">lane 96–127</text>
+<line x1="620.0" y1="101.0" x2="668.0" y2="101.0" stroke="#7c3aed" stroke-width="1.6"/>
+<polygon points="668.0,101.0 660.1,105.2 660.1,96.8" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="150.0" y="250.0" width="112.0" height="46.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="206.0" y="269.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">epilogue warp 0</text>
+<text x="206.0" y="284.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">tcgen05.ld</text>
+<rect x="272.0" y="250.0" width="112.0" height="46.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="328.0" y="269.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">epilogue warp 1</text>
+<text x="328.0" y="284.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">tcgen05.ld</text>
+<rect x="394.0" y="250.0" width="112.0" height="46.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="450.0" y="269.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">epilogue warp 2</text>
+<text x="450.0" y="284.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">tcgen05.ld</text>
+<rect x="516.0" y="250.0" width="112.0" height="46.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="572.0" y="269.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">epilogue warp 3</text>
+<text x="572.0" y="284.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">tcgen05.ld</text>
+<line x1="700.0" y1="222.0" x2="640.0" y2="255.0" stroke="#16a34a" stroke-width="1.6"/>
+<polygon points="640.0,255.0 644.9,247.5 649.0,254.9" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="609.6" y="222.0" width="120.7" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="670.0" y="234.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#16a34a" text-anchor="middle" font-weight="normal">每个 warp 读 32 行</text>
+<text x="690.0" y="282.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">→ bias / 激活 / 量化 → 写回显存</text>
+<text x="535.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">MMA 完成：tcgen05.commit 通知 mbarrier</text>
+</svg>

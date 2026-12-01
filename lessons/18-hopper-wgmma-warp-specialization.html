@@ -254,6 +254,8 @@ for k:                                   for k:
 </table>
 <p>（数字来自 Pranjal 博客第 100–312 行，H100 SXM、BF16。超过 cuBLAS 是在他测的特定尺寸上，不代表所有尺寸。）</p>
 <p><strong>FlashAttention-3 用的是同一套结构</strong>（论文 §3.1、算法 1）：生产者 warpgroup 用 TMA 把 K、V 块装进 s 级环形缓冲区，消费者 warpgroup 做两次 GEMM（QKᵀ 和 PV）加 softmax；论文还加了"乒乓调度"——两个消费者 warpgroup 错开，一个算 softmax 时另一个用 Tensor Core（第 22 章）。</p>
+<p><img alt="Pranjal 的 H100 BF16 GEMM：从 32 到 764 TFLOP/s" src="../figures/18-hopper-wgmma-warp-specialization-ladder.png" />
+<em>图 18-1 · Pranjal 的 Kernel 1–11 在 H100 上的 TFLOP/s，虚线是 cuBLAS</em></p>
 <h3 id="_2">动画演示：生产者–消费者环形缓冲区</h3>
 <p><img alt="warp specialization" src="../animations/18-warp-specialization.gif" /></p>
 <p>可交互版：<a href="../animations/18-warp-specialization.html">animations/18-warp-specialization.html</a>。开关：<strong>slot 数</strong>（2 / 4）、<strong>谁更快</strong>（生产者快 / 消费者快）。</p>

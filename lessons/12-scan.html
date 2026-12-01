@@ -226,6 +226,8 @@ jupyter lab ch12_scan.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </tr>
 </tbody>
 </table>
+<p><img alt="Blelloch scan：先上扫（像归约），根清零，再下扫" src="../figures/12-scan-blelloch.png" />
+<em>图 12-1 · Blelloch 两趟：上扫保留子树和，根清零后下扫，得到 exclusive scan</em></p>
 <h3 id="block-shuffle-2026-11-14">第四步：block 内用 shuffle 分三层（2026-11-14）</h3>
 <p>Oxford 第 26–28 页的 version 2，和上一章归约的三层结构一样：</p>
 <ol>

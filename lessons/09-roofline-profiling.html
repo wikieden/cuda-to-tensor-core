@@ -168,6 +168,8 @@ jupyter lab ch09_roofline.ipynb</code></pre><p>也可以下载后直接用 VS Co
 </table>
 <p>向量加法的上限：0.083 × 3.35 TB/s ≈ 0.28 TFLOP/s——不到峰值的 0.03%。<strong>这不是 kernel 写得差，是这个运算本身就只能这么快</strong>；评价它要看<strong>带宽利用率</strong>（达到 3.35 TB/s 的百分之几），而不是 FLOP/s。</p>
 <p>Boehm 的 SGEMM 博客一开头就做了这笔账（第 129–132 行）：A6000 FP32 30 TFLOP/s、768 GB/s；4092² 的矩阵乘理论上算要 4.5 ms、搬最少的数据只要 0.34 ms——所以写对了一定是 compute-bound。</p>
+<p><img alt="H100 的 roofline：脊点约 295 FLOP/byte" src="../figures/09-roofline-profiling-roofline.png" />
+<em>图 9-1 · H100 roofline：向量加法、ReLU 落在斜线上，BF16 GEMM 顶到水平线</em></p>
 <h3 id="2026-11-14_1">第三步：正确计时（2026-11-14）</h3>
 <p>Best Practices §9.1 和 04 调研 §4.2 合起来的清单：</p>
 <ol>

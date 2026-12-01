@@ -105,6 +105,8 @@ jupyter lab ch23_inference_kernels.ipynb</code></pre><p>也可以下载后直接
 <p><strong>split-KV（Flash-Decoding 的思路，〔旧知〕）</strong>：把一条序列的 K、V <strong>沿长度切成 S 段</strong>，每段一个 block 各算一份<strong>局部</strong>的 attention 输出，外加局部的 <span class="arithmatex">\((m, \ell)\)</span>（或 LSE）；最后一个小 kernel 把 S 份结果<strong>按第 21 章的合并式</strong>合起来：</p>
 <div class="arithmatex">\[m = \max_s m_s, \quad \ell = \sum_s \ell_s e^{m_s - m}, \quad O = \frac{\sum_s \ell_s e^{m_s - m} O_s}{\ell}\]</div>
 <p>（<span class="arithmatex">\(O_s\)</span> 是第 s 段已经归一化的输出。）第 21 章说"<span class="arithmatex">\((m, \ell)\)</span> 能合并就能并行"，在这里兑现了：<strong>同一个算法，FlashAttention 是沿 K 方向顺序合并，split-KV 是沿 K 方向并行合并。</strong></p>
+<p><img alt="split-KV：一条长序列沿长度切段，几个 SM 并行算，再按 (m, ℓ) 合并" src="../figures/23-inference-kernels-splitkv.png" />
+<em>图 23-1 · split-KV：序列沿长度切段，各 SM 算局部结果，再按 (m, ℓ) 合并</em></p>
 <h3 id="mla-kv-cache-2026-11-14">第四步：MLA——让 KV cache 变小（2026-11-14）</h3>
 <p>DeepSeek-V2 / V3 的 <strong>MLA</strong>：不直接缓存每个头的 K、V，而是缓存一个<strong>低维的潜在向量</strong>（latent），用的时候再通过矩阵投影还原。KV cache 大幅缩小（〔旧知〕：DeepSeek-V3 每 token 每层缓存 512 维 latent + 64 维 RoPE 部分，约相当于普通多头注意力的几十分之一）。</p>
 <p>kernel 层面的两点：</p>

@@ -199,6 +199,8 @@ for x in 这一行:
 </tbody>
 </table>
 <p><code>torch.compile</code> 的 Inductor 会自动做一部分逐元素融合；跨 GEMM 的融合（如 attention）还是要靠手写 kernel。</p>
+<p><img alt="y = gelu(x + bias)，1 亿个 BF16：融合后显存读写减半" src="../figures/21-online-softmax-fusion-fusion.png" />
+<em>图 21-1 · y = gelu(x + bias)：分开写 800 MB 显存读写，融合后 400 MB</em></p>
 <h3 id="memory-bound-kernel-2026-11-14">第五步：memory-bound kernel 做到"光速"（2026-11-14）</h3>
 <p>Quack 博客的结论：RMSNorm、softmax、交叉熵这类 kernel 要达到显存带宽上限（SOL），两件事最关键——</p>
 <ol>

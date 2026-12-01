@@ -129,6 +129,8 @@ nvcc -gencode arch=compute_80,code=sm_80 \
      -gencode arch=compute_90,code=compute_90 my.cu
 </code></pre>
 <p>看中间产物：<code>nvcc -ptx my.cu</code>（得到 PTX）、<code>cuobjdump -sass a.out</code>（看 SASS）；不装工具链时用 Godbolt 的在线 nvcc（04 调研 §1.6，Mac 上唯一的办法）。</p>
+<p><img alt="nvcc：.cu 分两路，GPU 那一路先成 PTX 再成 SASS，装进 fatbin" src="../figures/25-compile-deploy-nvcc.png" />
+<em>图 25-1 · nvcc 把 .cu 分成 host、device 两路，device 代码经 PTX、cubin 装进 fatbin</em></p>
 <h3 id="2026-11-14">第三步：兼容性规则（2026-11-14）</h3>
 <p>PG §1.3.4.1–1.3.4.3 的规则，记三条：</p>
 <ol>

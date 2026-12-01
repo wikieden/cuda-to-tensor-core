@@ -154,6 +154,8 @@ for k = 0 .. n-1:
 </tbody>
 </table>
 <p>反过来，算比搬慢（GEMM 的正常情况）时，流水线让显存搬运完全藏在计算后面，总时间 ≈ 算的时间。<strong>流水线不能让慢的那一步变快，只能把快的那一步藏起来。</strong></p>
+<p><img alt="搬一块 4、算一块 2、共 8 块：同步要 48，双缓冲 34" src="../figures/16-async-copy-pipeline-pipeline.png" />
+<em>图 16-1 · 搬 4、算 2、共 8 块：同步写法 48，双缓冲 34</em></p>
 <h3 id="barrier-2026-11-14">第五步：同步原语的升级——barrier 的"相位"（2026-11-14）</h3>
 <p><code>__syncthreads()</code> 是"全员停下等"。异步拷贝时代需要更细的同步：<strong>"数据到了"和"大家用完了"是两件不同的事</strong>。PG §4.10 的异步 barrier（<code>cuda::barrier</code>）：</p>
 <ul>

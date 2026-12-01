@@ -134,6 +134,8 @@ jupyter lab ch06_coalescing.ipynb</code></pre><p>也可以下载后直接用 VS 
 <li><strong>顺序打乱没关系</strong>（Best Practices §10.2.1.1）：只要 32 个地址落在同样那 4 箱里，线程 0 读第 5 个、线程 5 读第 0 个，也还是 4 箱。PG 原话："maximize the ratio of bytes used to bytes transferred"——比的是<strong>用到的字节 ÷ 搬来的字节</strong>。</li>
 <li><strong>错位的实际损失比算出来小</strong>：Best Practices 在 V100 上实测，错位读的带宽是对齐时的约 9/10 而不是 4/5，因为相邻 warp 会用到邻居多搬来的那一箱（L2 / L1 命中）。跨步就没这么幸运了。<code>cudaMalloc</code> 返回的地址至少 256 字节对齐，所以只要下标从 0 开始、block 大小是 32 的倍数，就天然对齐。</li>
 </ul>
+<p><img alt="一个 warp 读 32 个 float（128 B 有用）：要搬几箱 32 字节" src="../figures/06-coalescing-sectors.png" />
+<em>图 6-1 · 四种访问方式各要搬几箱 32 字节、利用率多少</em></p>
 <h3 id="2026-11-14_1">第三步：二维数组——按行还是按列（2026-11-14）</h3>
 <p>C/C++ 的二维数组按<strong>行优先</strong>存：<code>A[r][c]</code> 在内存里的位置是 <code>r * N + c</code>，同一行的元素挨着放。</p>
 <pre><code class="language-cpp">// 每个线程负责一个 (row, col)，threadIdx.x 是 warp 里变化最快的那个

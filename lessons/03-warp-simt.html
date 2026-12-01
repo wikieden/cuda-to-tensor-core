@@ -142,6 +142,8 @@ else
 </tr>
 </tbody>
 </table>
+<p><img alt="同样一半走 a()、一半走 b()：按 lane 分要 20 个单位，按 warp 分只要 10" src="../figures/03-warp-simt-divergence.png" />
+<em>图 3-1 · 同样一半线程走 a()、一半走 b()：按 lane 分岔 20 个单位，按 warp 分 10 个单位</em></p>
 <h3 id="block-32-2026-11-14">第三步：block 大小为什么取 32 的倍数（2026-11-14）</h3>
 <p>block 被切成 warp 时，按线程号每 32 个一组（第 2 章）。block 有 100 个线程：</p>
 <div class="arithmatex">\[\lceil 100 / 32 \rceil = 4 \text{ 个 warp}\]</div>

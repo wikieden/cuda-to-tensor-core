@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">同样一半走 a()、一半走 b()：按 lane 分要 20 个单位，按 warp 分只要 10</text>
+<text x="16.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">左：lane % 2 分岔，一个 warp 先跑 a() 再跑 b()，每一刻只有一半 lane 在干活。右：按 warp 分，两个 warp 各走各的，没有屏蔽。</text>
+<text x="210.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">if (lane % 2 == 0) a(); else b();</text>
+<text x="54.0" y="88.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">warp 0（画 8 个 lane 代表 32 个）</text>
+<rect x="60.0" y="96.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="96.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="105.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="105.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="60.0" y="114.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="114.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="123.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="123.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="60.0" y="132.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="132.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="141.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="141.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="60.0" y="150.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="150.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="159.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="159.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="54.0" y="186.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">warp 1：同样分岔</text>
+<rect x="60.0" y="194.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="194.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="203.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="203.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="60.0" y="212.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="212.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="221.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="221.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="60.0" y="230.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="230.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="239.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="239.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="60.0" y="248.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="200.0" y="248.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="60.0" y="257.0" width="139.0" height="7.0" rx="1" fill="#e5e7eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="200.0" y="257.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<line x1="60.0" y1="290.0" x2="340.0" y2="290.0" stroke="#1f2937" stroke-width="1"/>
+<text x="60.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<text x="200.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<text x="340.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20</text>
+<text x="650.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">if (warp % 2 == 0) a(); else b();</text>
+<text x="494.0" y="88.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">warp 0：全体走 a()</text>
+<rect x="500.0" y="96.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="105.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="114.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="123.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="132.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="141.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="150.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="159.0" width="139.0" height="7.0" rx="1" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="494.0" y="186.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">warp 1：全体走 b()</text>
+<rect x="500.0" y="194.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="203.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="212.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="221.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="230.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="239.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="248.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="500.0" y="257.0" width="139.0" height="7.0" rx="1" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<line x1="500.0" y1="290.0" x2="780.0" y2="290.0" stroke="#1f2937" stroke-width="1"/>
+<text x="500.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<text x="640.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<text x="780.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20</text>
+<line x1="380.0" y1="296.0" x2="402.0" y2="296.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="408.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">a()</text>
+<line x1="440.0" y1="296.0" x2="462.0" y2="296.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="468.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">b()</text>
+</svg>

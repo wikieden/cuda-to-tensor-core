@@ -156,6 +156,8 @@ for (int d = 16; d &gt; 0; d /= 2)
 <p>和第 10 章的"前一半加后一半"一模一样，只是<strong>数据在寄存器之间直接走</strong>。32 个 lane 要 <span class="arithmatex">\(\log_2 32 = 5\)</span> 步。（后面几步里 lane 4 以上也在算，只是算出来的值没人用，这不要紧——它们反正和 lane 0 在同一个 warp 里，在同一条指令里一起执行。）</p>
 <p>用 <code>__shfl_xor_sync</code> 的版本（Oxford 第 6 页方法 1）：<code>for (i = 1; i &lt; 32; i *= 2) v += __shfl_xor_sync(-1, v, i);</code>——每一步 lane 和"编号差一个二进制位"的伙伴互换相加，5 步后<strong>每个 lane 都拿到总和</strong>，省掉一次广播。</p>
 <p>CC 8.0 起还有现成的整数版：<code>__reduce_add_sync(mask, v)</code>（PG §5.4.6.4）；CCCL 里有 <code>cub::WarpReduce</code>。</p>
+<p><img alt="__shfl_xor_sync：和“编号差一个二进制位”的伙伴互换相加" src="../figures/11-warp-shuffle-atomics-xor.png" />
+<em>图 11-1 · 同一组数用 __shfl_xor_sync 三步，每个 lane 都拿到总和 31</em></p>
 <h3 id="2026-11-14">第三步：归约分层（2026-11-14）</h3>
 <p>把第 10 章和本章合起来，一个高效的 block 归约是这样分层的（Oxford 第 16 页的提示，也是 Quack 博客的模板）：</p>
 <ol>

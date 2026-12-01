@@ -155,6 +155,8 @@ jupyter lab ch20_tcgen05_tmem.ipynb</code></pre><p>也可以下载后直接用 V
 </tbody>
 </table>
 <p>和第 18 章一样是生产者–消费者，只是"消费者"从一整个 warpgroup 缩成了一个线程，寄存器压力几乎消失。</p>
+<p><img alt="Blackwell 一个 GEMM：搬、算、收尾各由专门的 warp 负责" src="../figures/20-blackwell-tcgen05-roles.png" />
+<em>图 20-1 · Blackwell GEMM 的分工：TMA warp、MMA warp（一个线程发起）、TMEM、4 个 epilogue warp</em></p>
 <h3 id="2-sm-mma-sm-mma2026-11-14">第四步：2-SM MMA——两个 SM 拼一个大 MMA（2026-11-14）</h3>
 <p><code>tcgen05.mma.cta_group::2</code>：cluster 里相邻的两个 CTA（<strong>CTA pair</strong>，在两个 SM 上）合作做一个 MMA。gau-nernst 博客第 918 行起的说明：</p>
 <ul>

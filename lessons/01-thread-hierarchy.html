@@ -203,6 +203,8 @@ jupyter lab ch01_thread_index.ipynb</code></pre><p>也可以下载后直接用 V
    vecAdd&lt;&lt;&lt;(n + B - 1) / B, B&gt;&gt;&gt;(a, b, c, n);</code></p>
 <p>这两件事永远成对出现：<strong>host 向上取整保证"人够"，kernel 越界检查保证"多的人不捣乱"</strong>。</p>
 <p><strong>顺带一句 block 大小怎么选</strong>：PG §1.2.2.2 建议 block 的线程数取 <strong>32 的倍数</strong>（128、256 最常见），因为硬件按 32 个线程一组（叫 warp）执行，不是 32 的倍数时最后一组会有空位。warp 是第 2 章的内容，这里先记住"取 32 的倍数"。</p>
+<p><img alt="n = 1000、每个 block 256 个线程：开 4 个 block，最后 24 个线程不干活" src="../figures/01-thread-hierarchy-cover.png" />
+<em>图 1-1 · n = 1000、block 256：host 向上取整开 4 个 block，kernel 里 i ≥ n 的 24 个线程跳过</em></p>
 <h3 id="_2">动画演示：线程编号怎么对到数据下标</h3>
 <p><img alt="线程编号 → 数据下标" src="../animations/01-thread-index.gif" /></p>
 <p>可交互版：<a href="../animations/01-thread-index.html">animations/01-thread-index.html</a>（要能点按钮，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。两个开关：<strong>block 大小</strong>（4 / 8 / 16）、<strong>数据长度 n</strong>（27 / 32）。</p>

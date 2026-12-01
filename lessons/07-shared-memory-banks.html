@@ -164,6 +164,8 @@ float x = tile[threadIdx.x][c];   // warp 里 32 个线程读同一列
 <p>现在 <code>tile[r][c]</code> 的字地址是 <code>r * 33 + c</code>，bank = <code>(r * 33 + c) % 32 = (r + c) % 32</code>。同一列 c 固定、r 从 0 到 31，bank 正好是 32 个不同的值——<strong>冲突消失</strong>。代价只是多用 32 个 float（3%）的 shared memory。</p>
 <p>这一招让矩阵转置变得完整：<strong>按行读显存（合并）→ 写进 tile → 同步 → 按列读 tile（padding 后不冲突）→ 按行写显存（合并）</strong>。</p>
 <p>Hopper 以后更常用的是 <strong>swizzle（异或重排地址）</strong>：不浪费空间，用 <code>col ^ row</code> 之类的变换把同一列打散到不同 bank。TMA 和 CuTe 都内置了几种 swizzle 模式（第 17、19 章）。</p>
+<p><img alt="按列读 tile：每行 32 个全撞 bank 0，每行 33 个就错开了" src="../figures/07-shared-memory-banks-padding.png" />
+<em>图 7-1 · tile[32][32] 按列读全撞 bank 0；每行补 1 个 padding 后第 0 列落在 32 个不同 bank</em></p>
 <h3 id="32-bank">动画演示：32 个 bank 前的排队</h3>
 <p><img alt="bank conflict" src="../animations/07-bank-conflict.gif" /></p>
 <p>可交互版：<a href="../animations/07-bank-conflict.html">animations/07-bank-conflict.html</a>。开关：<strong>访问方式</strong>（按行 / 按列 / 按列 + padding / 跨步 2 / 跨步 3）。</p>

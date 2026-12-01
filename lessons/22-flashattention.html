@@ -104,6 +104,8 @@ jupyter lab ch22_flashattention.ipynb</code></pre><p>也可以下载后直接用
 </tbody>
 </table>
 <p>中间矩阵比输入输出大 <strong>64 倍</strong>，而 softmax 那一步是 memory-bound（第 21 章）。显存读写主要花在 S、P 上，而且显存<strong>占用</strong>随 <span class="arithmatex">\(N^2\)</span> 增长——长序列直接放不下。</p>
+<p><img alt="一个头（d = 128，BF16）：S 随 N² 长，Q、K、V、O 只随 N 长" src="../figures/22-flashattention-memory.png" />
+<em>图 22-1 · 单头 attention 的显存：Q、K、V、O 随 N 线性增长，S、P 随 N² 增长</em></p>
 <h3 id="flashattention-online-softmax2026-11-14">第二步：FlashAttention 的思路——分块 + online softmax（2026-11-14）</h3>
 <p>FA2 论文 §2.3.1 原话：用分块（tiling）减少显存读写——(1) 把输入分块从 HBM 搬进 SRAM，(2) 在块上算 attention，(3) 更新输出，<strong>不把大的中间矩阵 S、P 写回 HBM</strong>。</p>
 <p>难点是 softmax 要整行的最大值和分母，而一次只看得到一块 K。解法就是第 21 章的 online softmax，<strong>连同输出 O 一起打折修正</strong>：</p>

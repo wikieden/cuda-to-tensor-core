@@ -183,6 +183,8 @@ def vec_add(a, b, c, TILE: ct.Constant[int]):
 <li><strong>越往上写得越快、可移植性越好，但能控制的越少</strong>。FA4 选 CuTe DSL 而不是 Triton，就是因为要精确控制 TMEM、2-CTA、warp 分工（第 20、22 章）。</li>
 <li>作者自报的性能对比要谨慎看：Helion 团队报告平均比 torch.compile 快 1.21 倍、比手写 Triton 快 1.85 倍，但 Red Hat 的跨厂商基准里它在某张消费卡上异常慢（04 调研 §3.2）。</li>
 </ul>
+<p><img alt="2026 年的 kernel DSL：越往下写得越快，能控制的越少" src="../figures/24-tile-dsl-dsl.png" />
+<em>图 24-1 · 按抽象层级排开的 kernel DSL，以及每一层程序员要管什么</em></p>
 <h3 id="2026-11-14_1">第四步：怎么选（2026-11-14）</h3>
 <p>04 调研 的选型口诀：<strong>先 Triton 写对，性能不够上 CuTe DSL / TileLang，要懂原理写 C++。</strong> 展开一点：</p>
 <ol>

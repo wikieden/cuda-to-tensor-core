@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/cuda-to-tensor-core/>** · [讲义目录](https://wikieden.github.io/cuda-to-tensor-core/lessons/index.html) · [全部动画](https://wikieden.github.io/cuda-to-tensor-core/animations/index.html) · [复习卡片](https://wikieden.github.io/cuda-to-tensor-core/review.html) · [全部讲义书](https://wikieden.github.io/ai-books/)
 
-> 27 章 · 27 个动画（GIF + 可交互页面）· 27 本 notebook · 64 张复习卡片 · 覆盖 study-plan 阶段 1–12（含 9.5）的理论部分；每章的数字都用 `solutions/chapter-code/` 的代码算过、测试核对过
+> 27 章 · 27 个动画（GIF + 可交互页面）· 27 张静态图 · 27 本 notebook · 64 张复习卡片 · 覆盖 study-plan 阶段 1–12（含 9.5）的理论部分；每章的数字都用 `solutions/chapter-code/` 的代码算过、测试核对过
 
 ## 这本书讲什么
 
@@ -17,6 +17,7 @@
 - **一次一小步**：每个概念按"白话类比 → 代码 / 公式 → 小数字亲手算一遍"讲，算例全部由 `chapter-code` 的测试核对。
 - **几条主线贯穿全书**：考场与教室（线程编号）、32 个窗口的食堂（bank）、洗衣房（延迟隐藏）、Boehm 的 A6000 SGEMM 表（第 13–14 章）、Pranjal 的 H100 GEMM 表（第 18 章）、online softmax 的 (m, ℓ)（第 21–23 章反复出现）。
 - **每章一个动画**：关键原理做成可交互页面，▶ 播放、→ 单步、↺ 从头开始，开关切换不同情形；GIF 版直接嵌在正文里。
+- **关键步骤配静态图**：27 张图嵌在讲解里（图 N-1），把讲义里的例子画出来：线程编号与越界、分波利用率、warp 分岔、显存层级、合并访存、bank 与 padding、occupancy 门槛、roofline、树形归约与 scan、SGEMM 和 Hopper GEMM 的优化阶梯、双缓冲、mbarrier、CuTe layout、Blackwell 分工、FlashAttention 显存、split-KV、DSL 地图、nvcc 流程、CUDA Graph 等。
 - **对照原文**：讲到 Programming Guide、Best Practices、PTX ISA、论文、博客的地方都标了本地文本的章节号和行号（如 PG §2.3.4.1，`text/cuda-programming-guide.txt` 第 3743 行），没有本地文本的标〔旧知〕。
 - **术语不设门槛**：缩写第一次出现就给英文全称并逐词解释，全书缩写见 [缩写与术语表](https://wikieden.github.io/cuda-to-tensor-core/lessons/appendix-glossary.html)。
 - **每章都有代码对照**：Mac 上没有 NVIDIA GPU，所以每章附录用 NumPy 在 CPU 上**模拟**同样的规则（线程编号、32 字节一箱、32 个 bank、片段布局、流水线时间线、mbarrier 记账……），把讲义里的数字算一遍，配测试核对、配 notebook 一格一格跑；需要真 GPU 才能看到的部分标 `[GPU]`。只算讲过的例子，不提前给练习答案。
