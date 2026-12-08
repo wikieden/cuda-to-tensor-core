@@ -2,13 +2,14 @@
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix · CUDA 从线程到 Tensor Core</title>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
-<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
-:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
-:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
-:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
-:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
-:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+<style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+:root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}}
+:root[data-theme="light"]{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}
+:root[data-theme="sepia"]{--bg:#f4ecdc;--fg:#3b3127;--mute:#7a6a58;--line:#e0d3ba;--card:#faf4e8;--acc:#9c4a26;--acc2:#3d6a8a;--code:#ebe0c9;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#8a3f22;--acc2:#2e6b4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#f0a07a;--acc2:#6cc4ff;--code:#1a2a44;--quote:#16243b}
 :root[data-fs="s"]{--fs:15px}
 :root[data-fs="m"]{--fs:16px}
 :root[data-fs="l"]{--fs:18px}
@@ -54,10 +55,53 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
 .lead{font-size:1.06em;color:var(--mute)}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.layout.has-toc{grid-template-columns:250px minmax(0,1fr) 210px;max-width:1340px}
+aside.otoc{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:28px 14px 40px 16px;border-left:1px solid var(--line);font-size:13px;line-height:1.5}
+aside.otoc .h{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.08em;margin:0 0 8px}
+aside.otoc a{display:block;padding:3px 0 3px 10px;color:var(--mute);text-decoration:none;border-left:2px solid transparent;margin-left:-2px}
+aside.otoc a:hover{color:var(--acc)} aside.otoc a.on{color:var(--acc);border-left-color:var(--acc)}
+aside.otoc .sep{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:1240px){.layout.has-toc{grid-template-columns:250px minmax(0,1fr)} aside.otoc{display:none}}
+main>h1+blockquote,main>h1+.run+blockquote{border-left:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);padding:10px 0;font-size:.95em}
+nav.side a.cur{background:none;box-shadow:inset 2px 0 0 var(--acc);border-radius:0}
+
+body{font-family:var(--sans)}
+h1,h2,h3,header.top .brand{font-family:var(--serif)}
+h1{font-weight:700;letter-spacing:-.005em}
+h2{border-top:0;border-bottom:1px solid var(--line);padding:0 0 6px}
+.kick{font:600 12px/1.4 var(--sans);letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.btn{border-radius:3px}
+.btn.p{background:var(--acc);color:var(--bg)!important}
+blockquote{background:none;border-left:2px solid var(--acc);border-radius:0}
+details{border-radius:4px}
+.card{border-radius:4px}
+.tag{display:inline-block;font:500 11.5px/1.5 var(--sans);padding:0 8px;border-radius:2px;border:1px solid var(--line);color:var(--mute);margin-right:4px;vertical-align:1px}
+.tag.hot{border-color:var(--acc);color:var(--acc)} .tag.focus{border-color:var(--acc2);color:var(--acc2)}
+
+.wk-nav{background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}
+.wk-nav .wk-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.wk-nav a{color:var(--fg);text-decoration:none}
+.wk-nav a:hover{color:var(--acc)}
+.wk-nav .wk-home{font-weight:700;letter-spacing:.02em}
+.wk-nav .wk-home::before{content:"◆ ";color:var(--acc)}
+.wk-nav .wk-links{display:flex;flex-wrap:wrap;gap:2px 12px}
+.wk-nav .wk-links a.on{color:var(--acc);font-weight:600}
+.wk-nav .wk-crumbs{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 160px}
+.wk-nav .wk-crumbs a{color:var(--mute)} .wk-nav .wk-crumbs a:hover{color:var(--acc)}
+.wk-nav .wk-crumbs .sep{margin:0 5px;opacity:.6}
+.wk-gh{display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.wk-gh img{display:block;height:20px;border:0;border-radius:0;background:none}
+.wk-foot{max-width:860px;margin:32px auto 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px}
+.wk-foot .wk-q{font-weight:600;margin-right:4px}
+.wk-foot a{text-decoration:none}
+.wk-foot .wk-gh{margin-left:0}
+@media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/#projects">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">CUDA 从线程到 Tensor Core</a><span class="sep">/</span><span>第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix</span></span><span class="wk-gh"><a href="https://github.com/wikieden/cuda-to-tensor-core" title="在 GitHub 上给 cuda-to-tensor-core 点星"><img src="https://img.shields.io/github/stars/wikieden/cuda-to-tensor-core?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
 <header class="top"><div class="in">
 <button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">CUDA 从线程到 Tensor Core</a>
 <a href="../lessons/index.html">讲义目录</a>
@@ -65,10 +109,11 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <a href="../review.html">复习卡片</a>
 <a href="../lessons/appendix-glossary.html">缩写表</a>
 <a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/routes/">学习路线</a>
 <a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
 <span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
 </div></header>
-<div class="layout"><nav class="side" aria-label="章节"><div class="h">CUDA 从线程到 Tensor Core</div><a href="index.html">讲义目录</a><a href="01-thread-hierarchy.html"><span class="n">1</span>一个 kernel 怎么分给成千上万个线程：grid / block / thread 与全局编号</a><a href="02-block-scheduling.html"><span class="n">2</span>block 为什么必须互不依赖：block 怎么被分到 SM 上</a><a href="03-warp-simt.html"><span class="n">3</span>warp 与 SIMT：32 个线程一起走，分岔了怎么办</a><a href="04-host-device-program.html"><span class="n">4</span>一个完整的 CUDA 程序：分配、拷贝、启动、同步、查错</a><a href="05-memory-hierarchy.html"><span class="n">5</span>GPU 内存层级：寄存器、shared memory、L1 / L2、显存</a><a href="06-coalescing.html"><span class="n">6</span>合并访存：一个 warp 一次读显存，要搬几趟</a><a href="07-shared-memory-banks.html"><span class="n">7</span>shared memory 与 bank conflict</a><a href="08-occupancy.html"><span class="n">8</span>occupancy 与延迟隐藏：一个 SM 上同时养多少个 warp</a><a href="09-roofline-profiling.html"><span class="n">9</span>性能分析：roofline、正确计时与 Nsight</a><a href="10-reduction.html"><span class="n">10</span>归约：一百万个数求和，怎么让一千个线程分着加</a><a href="11-warp-shuffle-atomics.html"><span class="n">11</span>warp shuffle 与原子操作：不经过 shared memory 交换数据</a><a href="12-scan.html"><span class="n">12</span>前缀和 scan：每个位置都要&quot;前面所有数的和&quot;</a><a href="13-sgemm-tiling.html"><span class="n">13</span>SGEMM ①：从 naive 到 shared memory 分块</a><a href="14-sgemm-register-tiling.html"><span class="n">14</span>SGEMM ②：寄存器分块、向量化与 warptiling</a><a href="15-tensor-core-mma.html" class="cur"><span class="n">15</span>Tensor Core：WMMA、mma.sync 与 ldmatrix</a><a href="16-async-copy-pipeline.html"><span class="n">16</span>异步拷贝与多级流水线：搬下一块的时候算这一块</a><a href="17-hopper-tma-mbarrier.html"><span class="n">17</span>Hopper ①：TMA、mbarrier、cluster 与分布式 shared memory</a><a href="18-hopper-wgmma-warp-specialization.html"><span class="n">18</span>Hopper ②：wgmma、warp specialization 与 persistent kernel</a><a href="19-cute-layout.html"><span class="n">19</span>CuTe：用 (Shape, Stride) 描述一切数据布局</a><a href="20-blackwell-tcgen05.html"><span class="n">20</span>Blackwell：tcgen05、Tensor Memory、2-SM MMA 与块缩放低精度</a><a href="21-online-softmax-fusion.html"><span class="n">21</span>online softmax 与算子融合：少读一遍显存就是快</a><a href="22-flashattention.html"><span class="n">22</span>FlashAttention：从 FA1 到 FA4，每一代在解决什么瓶颈</a><a href="23-inference-kernels.html"><span class="n">23</span>推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel</a><a href="24-tile-dsl.html"><span class="n">24</span>Tile 模型与 kernel DSL：cuTile、Triton、CuTe DSL、TileLang、Helion</a><a href="25-compile-deploy.html"><span class="n">25</span>编译与部署：PTX、cubin、fatbin、JIT，以及 Rust host + C++ kernel</a><a href="26-streams-graphs-pdl.html"><span class="n">26</span>延迟优化：streams、CUDA Graphs 与 PDL</a><a href="27-methodology-wrap-up.html"><span class="n">27</span>实战方法论与全书收尾：拿到一个慢 kernel，按什么顺序下手</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">CUDA 从线程到 Tensor Core</div><a href="index.html">讲义目录</a><a href="01-thread-hierarchy.html"><span class="n">1</span>一个 kernel 怎么分给成千上万个线程：grid / block / thread 与全局编号</a><a href="02-block-scheduling.html"><span class="n">2</span>block 为什么必须互不依赖：block 怎么被分到 SM 上</a><a href="03-warp-simt.html"><span class="n">3</span>warp 与 SIMT：32 个线程一起走，分岔了怎么办</a><a href="04-host-device-program.html"><span class="n">4</span>一个完整的 CUDA 程序：分配、拷贝、启动、同步、查错</a><a href="05-memory-hierarchy.html"><span class="n">5</span>GPU 内存层级：寄存器、shared memory、L1 / L2、显存</a><a href="06-coalescing.html"><span class="n">6</span>合并访存：一个 warp 一次读显存，要搬几趟</a><a href="07-shared-memory-banks.html"><span class="n">7</span>shared memory 与 bank conflict</a><a href="08-occupancy.html"><span class="n">8</span>occupancy 与延迟隐藏：一个 SM 上同时养多少个 warp</a><a href="09-roofline-profiling.html"><span class="n">9</span>性能分析：roofline、正确计时与 Nsight</a><a href="10-reduction.html"><span class="n">10</span>归约：一百万个数求和，怎么让一千个线程分着加</a><a href="11-warp-shuffle-atomics.html"><span class="n">11</span>warp shuffle 与原子操作：不经过 shared memory 交换数据</a><a href="12-scan.html"><span class="n">12</span>前缀和 scan：每个位置都要&quot;前面所有数的和&quot;</a><a href="13-sgemm-tiling.html"><span class="n">13</span>SGEMM ①：从 naive 到 shared memory 分块</a><a href="14-sgemm-register-tiling.html"><span class="n">14</span>SGEMM ②：寄存器分块、向量化与 warptiling</a><a href="15-tensor-core-mma.html" class="cur"><span class="n">15</span>Tensor Core：WMMA、mma.sync 与 ldmatrix</a><a href="16-async-copy-pipeline.html"><span class="n">16</span>异步拷贝与多级流水线：搬下一块的时候算这一块</a><a href="17-hopper-tma-mbarrier.html"><span class="n">17</span>Hopper ①：TMA、mbarrier、cluster 与分布式 shared memory</a><a href="18-hopper-wgmma-warp-specialization.html"><span class="n">18</span>Hopper ②：wgmma、warp specialization 与 persistent kernel</a><a href="19-cute-layout.html"><span class="n">19</span>CuTe：用 (Shape, Stride) 描述一切数据布局</a><a href="20-blackwell-tcgen05.html"><span class="n">20</span>Blackwell：tcgen05、Tensor Memory、2-SM MMA 与块缩放低精度</a><a href="21-online-softmax-fusion.html"><span class="n">21</span>online softmax 与算子融合：少读一遍显存就是快</a><a href="22-flashattention.html"><span class="n">22</span>FlashAttention：从 FA1 到 FA4，每一代在解决什么瓶颈</a><a href="23-inference-kernels.html"><span class="n">23</span>推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel</a><a href="24-tile-dsl.html"><span class="n">24</span>Tile 模型与 kernel DSL：cuTile、Triton、CuTe DSL、TileLang、Helion</a><a href="25-compile-deploy.html"><span class="n">25</span>编译与部署：PTX、cubin、fatbin、JIT，以及 Rust host + C++ kernel</a><a href="26-streams-graphs-pdl.html"><span class="n">26</span>延迟优化：streams、CUDA Graphs 与 PDL</a><a href="27-methodology-wrap-up.html"><span class="n">27</span>实战方法论与全书收尾：拿到一个慢 kernel，按什么顺序下手</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
 <h1 id="15-tensor-corewmmammasync-ldmatrix">第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix</h1><div class="run"><a class="btn" href="../animations/15-mma-fragment.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/cuda-to-tensor-core/blob/main/code/notebooks/ch15_tensor_core_mma.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch15_tensor_core_mma.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/cuda-to-tensor-core
 cd cuda-to-tensor-core/code/notebooks
 pip install jupyterlab torch numpy
@@ -390,7 +435,8 @@ D = gather(d_regs, frag_cd, (16, 8))   # 从 32 个 lane 拼回小矩阵
 <li>打印 <code>frag_cd(lane)</code> 看 lane 0、1、4 各拿 D 的哪几个位置，和讲义说的"C 的布局和 A 的前 4 个一样"对一对。</li>
 <li>故意把 <code>frag_b</code> 里的 <code>2 * t + 8</code> 改成 <code>2 * t + 2</code>，看"不重不漏"的检查哪里报错。</li>
 </ul><nav class="pager"><a href="14-sgemm-register-tiling.html">← 第 14 章 · SGEMM ②：寄存器分块、向量化与 warptiling</a><a href="16-async-copy-pipeline.html">第 16 章 · 异步拷贝与多级流水线：搬下一块的时候算这一块 →</a></nav>
-</main></div>
+</main><aside class="otoc" aria-label="本页目录"><div class="h">本页</div><a href="#_1">讲解</a><a href="#_2">练习与作答记录</a><a href="#_3">口诀</a><a href="#_4">本章复习卡片</a><a href="#_5">附录 · 延伸阅读</a><div class="sep"><div class="h">在图谱里</div><a href="https://wikieden.github.io/ai-books/graph/#c:cuda:15-tensor-core-mma">本章的概念和跨书链接 →</a><a href="https://wikieden.github.io/ai-books/routes/">它在哪条学习路线上 →</a></div></aside></div>
+<div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/cuda-to-tensor-core" title="在 GitHub 上给 cuda-to-tensor-core 点星"><img src="https://img.shields.io/github/stars/wikieden/cuda-to-tensor-core?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
 <footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/cuda-to-tensor-core">github.com/wikieden/cuda-to-tensor-core</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
 function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
@@ -398,5 +444,8 @@ var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.on
 document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
 var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
 var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
-})();</script>
+})();</script><script>(function(){var t=document.querySelector("aside.otoc");if(!t||!("IntersectionObserver" in window))return;
+var as=[].slice.call(t.querySelectorAll('a[href^="#"]')),m={};as.forEach(function(a){m[decodeURIComponent(a.hash.slice(1))]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&m[e.target.id]){as.forEach(function(a){a.classList.remove("on")});m[e.target.id].classList.add("on")}})},{rootMargin:"0px 0px -70% 0px"});
+document.querySelectorAll("main h2[id]").forEach(function(h){io.observe(h)})})();</script>
 </body></html>
