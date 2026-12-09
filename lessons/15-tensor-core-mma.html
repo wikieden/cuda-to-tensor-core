@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix · CUDA 从线程到 Tensor Core</title>
+<meta name="description" content="Tensor Core 是什么，为什么比普通 CUDA core 快一个数量级？一个 warp 怎么&quot;合作&quot;做一个 16 × 16 × 16 的矩阵乘？WMMA 和 mma.sync 两套接口差在哪？ldmatrix 是干什么的？fragment（片段）里的数到底分在哪个线程手上？">
+<link rel="canonical" href="https://wikieden.github.io/cuda-to-tensor-core/lessons/15-tensor-core-mma.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix · CUDA 从线程到 Tensor Core">
+<meta property="og:description" content="Tensor Core 是什么，为什么比普通 CUDA core 快一个数量级？一个 warp 怎么&quot;合作&quot;做一个 16 × 16 × 16 的矩阵乘？WMMA 和 mma.sync 两套接口差在哪？ldmatrix 是干什么的？fragment（片段）里的数到底分在哪个线程手上？">
+<meta property="og:url" content="https://wikieden.github.io/cuda-to-tensor-core/lessons/15-tensor-core-mma.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/cuda-to-tensor-core/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix · CUDA 从线程到 Tensor Core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/cuda-to-tensor-core/og.png">
+<meta name="twitter:title" content="第 15 章 · Tensor Core：WMMA、mma.sync 与 ldmatrix · CUDA 从线程到 Tensor Core">
+<meta name="twitter:description" content="Tensor Core 是什么，为什么比普通 CUDA core 快一个数量级？一个 warp 怎么&quot;合作&quot;做一个 16 × 16 × 16 的矩阵乘？WMMA 和 mma.sync 两套接口差在哪？ldmatrix 是干什么的？fragment（片段）里的数到底分在哪个线程手上？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

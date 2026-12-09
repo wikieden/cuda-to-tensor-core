@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 11 章 · warp shuffle 与原子操作：不经过 shared memory 交换数据 · CUDA 从线程到 Tensor Core</title>
+<meta name="description" content="同一个 warp 的线程能不能直接看对方寄存器里的值？shfldownsync 怎么用 5 步把 32 个数加起来？归约怎么分层（线程 → warp → block → 全局）？原子操作是什么，什么时候用、什么时候会很慢？">
+<link rel="canonical" href="https://wikieden.github.io/cuda-to-tensor-core/lessons/11-warp-shuffle-atomics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 11 章 · warp shuffle 与原子操作：不经过 shared memory 交换数据 · CUDA 从线程到 Tensor Core">
+<meta property="og:description" content="同一个 warp 的线程能不能直接看对方寄存器里的值？shfldownsync 怎么用 5 步把 32 个数加起来？归约怎么分层（线程 → warp → block → 全局）？原子操作是什么，什么时候用、什么时候会很慢？">
+<meta property="og:url" content="https://wikieden.github.io/cuda-to-tensor-core/lessons/11-warp-shuffle-atomics.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/cuda-to-tensor-core/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 11 章 · warp shuffle 与原子操作：不经过 shared memory 交换数据 · CUDA 从线程到 Tensor Core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/cuda-to-tensor-core/og.png">
+<meta name="twitter:title" content="第 11 章 · warp shuffle 与原子操作：不经过 shared memory 交换数据 · CUDA 从线程到 Tensor Core">
+<meta name="twitter:description" content="同一个 warp 的线程能不能直接看对方寄存器里的值？shfldownsync 怎么用 5 步把 32 个数加起来？归约怎么分层（线程 → warp → block → 全局）？原子操作是什么，什么时候用、什么时候会很慢？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

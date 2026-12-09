@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 23 章 · 推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel · CUDA 从线程到 Tensor Core</title>
+<meta name="description" content="大模型生成一个 token 时，GPU 的 Tensor Core 为什么大部分在闲着？KV cache 怎么像操作系统的分页内存一样管理？一条很长的序列怎么分给很多 SM 一起算 attention？DeepSeek 的 MLA 在 kernel 层面省了什么？megakernel 又是为了解决什么？">
+<link rel="canonical" href="https://wikieden.github.io/cuda-to-tensor-core/lessons/23-inference-kernels.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 23 章 · 推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel · CUDA 从线程到 Tensor Core">
+<meta property="og:description" content="大模型生成一个 token 时，GPU 的 Tensor Core 为什么大部分在闲着？KV cache 怎么像操作系统的分页内存一样管理？一条很长的序列怎么分给很多 SM 一起算 attention？DeepSeek 的 MLA 在 kernel 层面省了什么？megakernel 又是为了解决什么？">
+<meta property="og:url" content="https://wikieden.github.io/cuda-to-tensor-core/lessons/23-inference-kernels.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/cuda-to-tensor-core/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 23 章 · 推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel · CUDA 从线程到 Tensor Core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/cuda-to-tensor-core/og.png">
+<meta name="twitter:title" content="第 23 章 · 推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel · CUDA 从线程到 Tensor Core">
+<meta name="twitter:description" content="大模型生成一个 token 时，GPU 的 Tensor Core 为什么大部分在闲着？KV cache 怎么像操作系统的分页内存一样管理？一条很长的序列怎么分给很多 SM 一起算 attention？DeepSeek 的 MLA 在 kernel 层面省了什么？megakernel 又是为了解决什么？">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
