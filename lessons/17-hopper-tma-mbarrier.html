@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第 17 章 · Hopper ①：TMA、mbarrier、cluster 与分布式 shared memory · CUDA 从线程到 Tensor Core</title>
+<title>第 17 章 · Hopper ①：TMA、mbarrier、cluster 与分布式 shared memory</title>
 <meta name="description" content="cp.async 要每个线程各搬 16 字节，搬一个 128 × 64 的 tile 要算一堆地址；Hopper 的 TMA 怎么做到&quot;一个线程一条指令搬整块&quot;？mbarrier 怎么&quot;按字节数&quot;判断数据到齐？thread block cluster 让 block 之间能做什么以前不能做的事？">
 <link rel="canonical" href="https://wikieden.github.io/cuda-to-tensor-core/lessons/17-hopper-tma-mbarrier.html">
 <meta property="og:type" content="article">

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第 23 章 · 推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA、megakernel · CUDA 从线程到 Tensor Core</title>
+<title>推理 kernel：decode 为什么是 memory-bound，以及 paged KV、split-KV、MLA…</title>
 <meta name="description" content="大模型生成一个 token 时，GPU 的 Tensor Core 为什么大部分在闲着？KV cache 怎么像操作系统的分页内存一样管理？一条很长的序列怎么分给很多 SM 一起算 attention？DeepSeek 的 MLA 在 kernel 层面省了什么？megakernel 又是为了解决什么？">
 <link rel="canonical" href="https://wikieden.github.io/cuda-to-tensor-core/lessons/23-inference-kernels.html">
 <meta property="og:type" content="article">
